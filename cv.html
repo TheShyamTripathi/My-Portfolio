@@ -6,8 +6,9 @@
   <title>Curriculum Vitae — Shyam Tripathi</title>
   <meta
     name="description"
-    content="Academic Curriculum Vitae of Shyam Tripathi — NLP & Trustworthy AI Researcher, B.Tech. CSE at Amrita Vishwa Vidyapeetham."
+    content="Academic Curriculum Vitae of Shyam Tripathi — NLP & Trustworthy AI Researcher, Final-Year B.Tech. CSE at Amrita Vishwa Vidyapeetham."
   />
+  <link rel="canonical" href="https://www.shyamtripathi.com.np/cv.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -31,6 +32,16 @@
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme">
           <i class="fa-regular fa-moon"></i>
         </button>
+        <a
+          href="Images/ShyamTripathi_Resume%20(1).pdf"
+          download="Shyam_Tripathi_CV.pdf"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-secondary"
+        >
+          <i class="fa-solid fa-download"></i>
+          <span>Download PDF</span>
+        </a>
         <button type="button" class="btn btn-primary" onclick="window.print()">
           <i class="fa-solid fa-print"></i>
           <span>Print / Save PDF</span>
@@ -43,7 +54,8 @@
     <header class="cv-header">
       <h1>Shyam Tripathi</h1>
       <p class="cv-subtitle">
-        B.Tech. Candidate in Computer Science and Engineering &middot; Amrita Vishwa Vidyapeetham, Chennai
+        NLP Researcher &middot; Multilingual AI &middot; Trustworthy Machine Learning<br />
+        Final-Year B.Tech. Student in Computer Science and Engineering, Amrita Vishwa Vidyapeetham, Chennai
       </p>
       <div class="cv-contact-line">
         <span>Chennai, Tamil Nadu, India</span>
@@ -51,6 +63,8 @@
         <a href="mailto:shyamtripathi373@outlook.com">shyamtripathi373@outlook.com</a>
         <span>&middot;</span>
         <span>+91 7338714458</span>
+        <span>&middot;</span>
+        <a href="https://scholar.google.com/citations?hl=en&user=vaW-P_UAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
         <span>&middot;</span>
         <a href="https://orcid.org/0009-0006-0717-4136" target="_blank" rel="noopener">orcid.org/0009-0006-0717-4136</a>
         <span>&middot;</span>
@@ -62,10 +76,14 @@
 
     <section class="cv-section">
       <h2 class="cv-section-title">Research Interests</h2>
-      <p style="font-size: 0.9rem; color: var(--text-secondary);">
-        Natural Language Processing, Multilingual and Code-Mixed NLP, Large Language Models, Trustworthy and Explainable
-        AI, Hallucination Detection, Privacy-Preserving NLP and Machine Learning, Benchmark Development,
-        Transformer-Based Learning Systems, Fairness and Robustness in AI.
+      <p style="font-size: 0.89rem; color: var(--text-secondary);">
+        <strong>1. Multilingual and Low-Resource NLP:</strong> Cross-lingual learning, code-mixed NLP, Indic languages.
+        &nbsp;|&nbsp;
+        <strong>2. LLM Reliability and Evaluation:</strong> Hallucination detection, factuality assessment, benchmark development.
+        &nbsp;|&nbsp;
+        <strong>3. Trustworthy and Explainable AI:</strong> Bias detection, toxicity analysis, explainability, responsible AI.
+        &nbsp;|&nbsp;
+        <strong>4. Privacy-Preserving Machine Learning:</strong> Homomorphic encryption (CKKS), encrypted inference, secure ML.
       </p>
     </section>
 
@@ -93,13 +111,13 @@
         </div>
         <div class="cv-entry-sub">
           <span>Final Year Research Project, Amrita Vishwa Vidyapeetham</span>
-          <span>Advisor: Dr. K. Ashwini</span>
+          <span>Co-authors: Kothamasu Hridyaesh, K. Ashwini</span>
         </div>
         <ul class="cv-bullets">
           <li>Developed a multilingual multi-task transformer for joint category, subcategory, and severity prediction on civic complaints in English, Hindi, and Hinglish.</li>
           <li>Constructed a balanced 15K-sample dataset and benchmarked IndicBERT, XLM-RoBERTa, mBERT, and MuRIL under a unified evaluation framework.</li>
-          <li>Achieved 94.36% accuracy and 94.35% F1-score through systematic optimization and hyperparameter tuning, with SHAP explainability, ablation studies, and confusion-matrix error analysis.</li>
-          <li><strong>Research paper accepted for publication in IEEE Access</strong> (currently in the publication process).</li>
+          <li>Achieved 94.36% accuracy and 94.35% F1-score with SHAP explainability, ablation studies, and confusion-matrix error analysis.</li>
+          <li><strong>Status &amp; Code:</strong> Accepted in <em>IEEE Access</em> (in press) &middot; <a href="https://github.com/TheShyamTripathi/HI-ENBERT" target="_blank" rel="noopener">github.com/TheShyamTripathi/HI-ENBERT</a></li>
         </ul>
       </div>
 
@@ -110,67 +128,106 @@
         </div>
         <div class="cv-entry-sub">
           <span>Research Project</span>
-          <span>Advisor: Dr. G. Anitha</span>
+          <span>Co-authors: Kritika Agrahari, G. Anitha</span>
         </div>
         <ul class="cv-bullets">
-          <li>Building a multilingual benchmark to evaluate factual hallucinations in Large Language Models across five low-resource South Asian languages.</li>
-          <li>Designed a fact-centric dataset pipeline using verified knowledge sources, multilingual question generation, and hallucination annotation.</li>
-          <li>Benchmarking ChatGPT, Gemini, Claude, DeepSeek, Qwen, and GLM on factual consistency and cross-lingual reliability with a fine-grained hallucination taxonomy.</li>
+          <li>Building a fact-centric multilingual benchmark to evaluate factual hallucinations in Large Language Models across five low-resource South Asian languages.</li>
+          <li>Designed a pipeline using verified knowledge sources, multilingual question generation, structured hallucination annotation, and a fine-grained hallucination taxonomy.</li>
+          <li>Benchmarking ChatGPT, Gemini, Claude, DeepSeek, Qwen, and GLM on factual consistency and cross-lingual reliability.</li>
+          <li><strong>Artifacts:</strong> <a href="https://github.com/TheShyamTripathi/IndicHallbench-Hallucinations-Benchmark" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://zenodo.org/records/24334970" target="_blank" rel="noopener">Zenodo (24334970)</a></li>
         </ul>
       </div>
 
       <div class="cv-entry">
         <div class="cv-entry-head">
           <span class="cv-entry-title">CryptoMedBench: Privacy-Preserving Medical Text Classification</span>
-          <span class="cv-entry-meta">Ongoing · Mentor Review</span>
+          <span class="cv-entry-meta">2026 · Under Mentor Review</span>
         </div>
         <div class="cv-entry-sub">
-          <span>Encrypted Clinical NLP Research</span>
-          <span>Fully Homomorphic Encryption (CKKS)</span>
+          <span>Encrypted Clinical NLP Research (CKKS FHE)</span>
+          <span>Co-authors: Kritika Agrahari, G. Anitha</span>
         </div>
         <ul class="cv-bullets">
-          <li>Investigating machine-learning inference on encrypted medical text using the CKKS Fully Homomorphic Encryption scheme.</li>
-          <li>Benchmarking multiple classifier families and clinical NLP datasets across predictive utility, ciphertext noise, multiplicative depth, inference latency, and computational overhead.</li>
+          <li>Investigated machine-learning inference over encrypted medical text using the CKKS Fully Homomorphic Encryption scheme across multiple classifier families and clinical NLP datasets.</li>
+          <li>Evaluated trade-offs across predictive utility, ciphertext noise, multiplicative depth, inference latency, and computational overhead.</li>
+          <li><strong>Code:</strong> <a href="https://github.com/TheShyamTripathi/Cryptomedbench" target="_blank" rel="noopener">github.com/TheShyamTripathi/Cryptomedbench</a></li>
         </ul>
       </div>
     </section>
 
     <section class="cv-section">
       <h2 class="cv-section-title">Publications</h2>
+
+      <div class="cv-subhead">Published (IEEE Xplore &middot; Scopus)</div>
       <ol class="cv-pub-list">
         <li>
-          <strong>HiEN-BERT: Hierarchical Multi-Task Transformer for Multilingual Civic Complaint Classification.</strong>
-          <em>IEEE Access</em>, Accepted (2026; publication in process).
-        </li>
-        <li>
+          <strong>Shyam Tripathi</strong>, Kritika Agrahari, J. Umamageswaran, Mahboob Alam.
           <strong>BERT-Based Nbias and MultiTaskBias Frameworks for Detecting Bias, Hate Speech, and Toxicity in Online Text.</strong>
-          <em>IEEE IC-ICNS 2026</em> (Scopus). DOI: <a href="https://doi.org/10.1109/IC-ICNS68863.2026.11537402" target="_blank" rel="noopener">10.1109/IC-ICNS68863.2026.11537402</a>
+          <em>IEEE IC-ICNS</em>, 2026 (Published, Conference).
+          DOI: <a href="https://doi.org/10.1109/IC-ICNS68863.2026.11537402" target="_blank" rel="noopener">10.1109/IC-ICNS68863.2026.11537402</a>
         </li>
         <li>
+          <strong>Shyam Tripathi</strong>, K. Hridayesh, K. Ashwini.
           <strong>CivicComp: A Hindi–English Corpus for Automated Civic Complaint Categorization.</strong>
-          <em>IEEE WiSPNET 2026</em> (Scopus). Paper DOI: <a href="https://doi.org/10.1109/WiSPNET69615.2026.11489415" target="_blank" rel="noopener">10.1109/WiSPNET69615.2026.11489415</a> &middot; Dataset DOI: <a href="https://doi.org/10.34740/kaggle/dsv/20336417" target="_blank" rel="noopener">10.34740/kaggle/dsv/20336417</a>
+          <em>IEEE WiSPNET</em>, 2026 (Published, Conference).
+          Paper DOI: <a href="https://doi.org/10.1109/WiSPNET69615.2026.11489415" target="_blank" rel="noopener">10.1109/WiSPNET69615.2026.11489415</a> &middot;
+          Dataset DOI: <a href="https://doi.org/10.34740/kaggle/dsv/20336417" target="_blank" rel="noopener">10.34740/kaggle/dsv/20336417</a>
         </li>
         <li>
-          <strong>Adversarial Phishing Email Generation and Detection Using Advanced LSTM and BiLSTM Architectures.</strong>
-          <em>ICCCNT 2025</em> (Accepted).
-        </li>
-        <li>
-          <strong>The Ethical Implications of Highly Advanced Artificial Intelligence.</strong>
-          <em>ICCCNT 2025</em> (Accepted).
-        </li>
-        <li>
+          <strong>Shyam Tripathi</strong>, Kritika Agrahari, K. Ashwini.
           <strong>A Comparative Analysis of Chaotic and Stochastic Compressive Sensing Matrices for MFCC-Driven Audio Classification.</strong>
-          <em>IEEE IC-ICNS 2026</em> (Scopus). DOI: <a href="https://doi.org/10.1109/IC-ICNS68863.2026.11537693" target="_blank" rel="noopener">10.1109/IC-ICNS68863.2026.11537693</a>
+          <em>IEEE IC-ICNS</em>, 2026 (Published, Conference).
+          DOI: <a href="https://doi.org/10.1109/IC-ICNS68863.2026.11537693" target="_blank" rel="noopener">10.1109/IC-ICNS68863.2026.11537693</a>
         </li>
         <li>
+          <strong>Shyam Tripathi</strong>, Kritika Agrahari, K. Ashwini.
           <strong>Secure Audio Embedding in Images with Image Transforms and Decompositions.</strong>
-          <em>IEEE WiSPNET 2025</em> (Scopus). DOI: <a href="https://doi.org/10.1109/WiSPNET64060.2025.11004844" target="_blank" rel="noopener">10.1109/WiSPNET64060.2025.11004844</a>
+          <em>IEEE WiSPNET</em>, 2025 (Published, Conference).
+          DOI: <a href="https://doi.org/10.1109/WiSPNET64060.2025.11004844" target="_blank" rel="noopener">10.1109/WiSPNET64060.2025.11004844</a>
+        </li>
+      </ol>
+
+      <div class="cv-subhead">Accepted / In Press</div>
+      <ol class="cv-pub-list">
+        <li>
+          <strong>Shyam Tripathi</strong>, Kothamasu Hridyaesh, K. Ashwini.
+          <strong>HiEN-BERT: Hierarchical Multi-Task Transformer for Multilingual Civic Complaint Classification.</strong>
+          <em>IEEE Access</em>, 2026 (Accepted / In Press, Journal).
+        </li>
+        <li>
+          <strong>Shyam Tripathi</strong>, Kritika Agrahari, J. Umamageswaran.
+          <strong>Adversarial Phishing Email Generation and Detection Using Advanced LSTM and BiLSTM Architectures.</strong>
+          <em>ICCCNT</em>, 2025 (Accepted; under publication at <em>EasyChair EPiC Series</em>, Conference).
+        </li>
+        <li>
+          A. Padmavathi, Kritika Agrahari, <strong>Shyam Tripathi</strong>.
+          <strong>The Ethical Implications of Highly Advanced Artificial Intelligence.</strong>
+          <em>ICCCNT</em>, 2025 (Accepted; under publication at <em>EasyChair EPiC Series</em>, Conference).
+        </li>
+      </ol>
+
+      <div class="cv-subhead">Under Review</div>
+      <ol class="cv-pub-list">
+        <li>
+          <strong>Shyam Tripathi</strong>, Kritika Agrahari, G. Anitha.
+          <strong>CryptoMedBench: Privacy-Preserving Medical Text Classification.</strong>
+          2026 (Under mentor review prior to submission).
         </li>
       </ol>
     </section>
 
     <section class="cv-section">
-      <h2 class="cv-section-title">Professional &amp; Applied Experience</h2>
+      <h2 class="cv-section-title">Academic Service &amp; Peer Review</h2>
+      <ul class="cv-bullets">
+        <li><strong>Conference Peer Reviewer (2026):</strong> ICCIMMR, NETCRYPT, and AUTOCOM 2026 — reviewed 10+ research manuscripts.</li>
+        <li><strong>Natural Language Processing — Top 1% Topper:</strong> NPTEL (Jul–Dec 2026) among 7,885 participants.</li>
+        <li><strong>Amazon ML Summer School (2025):</strong> Selected Participant (deep learning, generative AI, large-scale ML).</li>
+        <li><strong>Certifications:</strong> Natural Language Processing Specialization (DeepLearning.AI, Jul 2026); Machine Learning Specialization (DeepLearning.AI / Stanford Online, Jan 2026); Machine Learning in Production (DeepLearning.AI, Jul 2026).</li>
+      </ul>
+    </section>
+
+    <section class="cv-section">
+      <h2 class="cv-section-title">Applied &amp; Professional Experience</h2>
       <div class="cv-entry">
         <div class="cv-entry-head">
           <span class="cv-entry-title">1M1B Green Internship (Salesforce &amp; AICTE)</span>
@@ -202,16 +259,6 @@
         <li><strong>NLP Models:</strong> BERT, IndicBERT, XLM-RoBERTa, mBERT, MuRIL</li>
         <li><strong>Research Methods:</strong> Multi-Task Learning, Representation Learning, Benchmark Development, Model Evaluation, Ablation Studies, Explainability (SHAP), Fairness Evaluation, Homomorphic Encryption (CKKS)</li>
         <li><strong>Data &amp; Tools:</strong> NumPy, Pandas, Matplotlib, Tableau, Git, Docker, Jupyter, Streamlit</li>
-      </ul>
-    </section>
-
-    <section class="cv-section">
-      <h2 class="cv-section-title">Academic Service, Achievements &amp; Certifications</h2>
-      <ul class="cv-bullets">
-        <li><strong>Natural Language Processing — Topper 1%</strong> in NPTEL (Jul–Dec 2026) among 7,885 participants.</li>
-        <li><strong>Conference Peer Reviewer</strong> — ICCIMMR, NETCRYPT, AUTOCOM 2026; reviewed 10+ research manuscripts.</li>
-        <li><strong>Amazon ML Summer School (2025)</strong> — Selected Participant (deep learning, generative AI, large-scale ML).</li>
-        <li><strong>Certifications:</strong> Natural Language Processing Specialization (DeepLearning.AI, Jul 2026); Machine Learning Specialization (DeepLearning.AI / Stanford Online, Jan 2026); Machine Learning in Production (DeepLearning.AI, Jul 2026).</li>
       </ul>
     </section>
   </main>

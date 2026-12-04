@@ -68,7 +68,9 @@
     activeTopic = topic;
 
     pillarCards.forEach((card) => {
-      card.classList.toggle('active', card.dataset.topic === topic);
+      const isActive = card.dataset.topic === topic;
+      card.classList.toggle('active', isActive);
+      card.setAttribute('aria-pressed', String(isActive));
     });
 
     const matchTopic = (el) => {
@@ -111,21 +113,26 @@
     filterReset.addEventListener('click', () => applyTopicFilter(null, ''));
   }
 
-  // Publication category tabs
+  // Publication status tabs (All / Published / Accepted & In Press / Under Review)
   const pubTabs = document.querySelectorAll('.pub-tab');
+  const pubGroups = document.querySelectorAll('.pub-group');
   pubTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      const category = tab.dataset.category;
-      pubTabs.forEach((t) => t.classList.toggle('active', t === tab));
+      const status = tab.dataset.status;
+      pubTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
 
-      pubItems.forEach((item) => {
-        const show = category === 'all' || item.dataset.category === category;
-        item.classList.toggle('hidden', !show);
+      pubGroups.forEach((group) => {
+        const show = status === 'all' || group.dataset.status === status;
+        group.classList.toggle('hidden', !show);
       });
     });
   });
 
-  // Abstract toggles
+  // Abstract / Summary toggles
   document.querySelectorAll('.abstract-toggle').forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('aria-controls');
@@ -206,7 +213,7 @@
           }
         });
       },
-      { rootMargin: '-35% 0px -55% 0px' }
+      { rootMargin: '-32% 0px -58% 0px' }
     );
     sections.forEach((sec) => observer.observe(sec));
   }
