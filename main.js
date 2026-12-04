@@ -1,33 +1,213 @@
-const sliders = document.querySelectorAll(".row-slider");
-const prevBtns = document.querySelectorAll(".prevBtn");
-const nextBtns = document.querySelectorAll(".nextBtn");
+(() => {
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('portfolio-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    root.setAttribute('data-theme', savedTheme);
+  }
 
-sliders.forEach((slider, index) => {
-    const slides = slider.querySelectorAll(".row");
-    let slideIndex = 0;
-
-    // Show initial slide
-    showSlide(slideIndex);
-
-    // Next/previous controls
-    prevBtns[index].addEventListener("click", () => {
-        slideIndex--;
-        if (slideIndex < 0) {
-            slideIndex = slides.length - 1;
-        }
-        showSlide(slideIndex);
-    });
-
-    nextBtns[index].addEventListener("click", () => {
-        slideIndex++;
-        if (slideIndex >= slides.length) {
-            slideIndex = 0;
-        }
-        showSlide(slideIndex);
-    });
-
-    function showSlide(index) {
-        const offset = -index * 100;
-        slider.style.transform = `translateX(${offset}%)`;
+  const themeToggle = document.getElementById('themeToggle');
+  const syncThemeIcon = () => {
+    if (!themeToggle) return;
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const icon = themeToggle.querySelector('i');
+    if (icon) {
+      icon.className = isDark ? 'fa-regular fa-sun' : 'fa-regular fa-moon';
     }
-});
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+  };
+  syncThemeIcon();
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('portfolio-theme', next);
+      syncThemeIcon();
+    });
+  }
+
+  // Mobile Menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Toast helper
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  const showToast = (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  };
+
+  // Interactive Research Pillar highlighting
+  const pillarCards = document.querySelectorAll('.pillar-card');
+  const researchCards = document.querySelectorAll('.research-card');
+  const pubItems = document.querySelectorAll('.pub-item');
+  const filterBanner = document.getElementById('filterBanner');
+  const filterBannerLabel = document.getElementById('filterBannerLabel');
+  const filterReset = document.getElementById('filterReset');
+
+  let activeTopic = null;
+
+  const applyTopicFilter = (topic, label) => {
+    activeTopic = topic;
+
+    pillarCards.forEach((card) => {
+      card.classList.toggle('active', card.dataset.topic === topic);
+    });
+
+    const matchTopic = (el) => {
+      if (!topic) return true;
+      const topics = (el.dataset.topics || '').split(/\s+/).filter(Boolean);
+      return topics.includes(topic);
+    };
+
+    researchCards.forEach((card) => {
+      card.classList.toggle('dimmed', !matchTopic(card));
+    });
+
+    pubItems.forEach((item) => {
+      item.classList.toggle('dimmed', !matchTopic(item));
+    });
+
+    if (filterBanner && filterBannerLabel) {
+      if (topic) {
+        filterBannerLabel.textContent = `Highlighting research & publications in: ${label}`;
+        filterBanner.classList.add('visible');
+      } else {
+        filterBanner.classList.remove('visible');
+      }
+    }
+  };
+
+  pillarCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const topic = card.dataset.topic;
+      const label = card.dataset.label || topic;
+      if (activeTopic === topic) {
+        applyTopicFilter(null, '');
+      } else {
+        applyTopicFilter(topic, label);
+      }
+    });
+  });
+
+  if (filterReset) {
+    filterReset.addEventListener('click', () => applyTopicFilter(null, ''));
+  }
+
+  // Publication category tabs
+  const pubTabs = document.querySelectorAll('.pub-tab');
+  pubTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const category = tab.dataset.category;
+      pubTabs.forEach((t) => t.classList.toggle('active', t === tab));
+
+      pubItems.forEach((item) => {
+        const show = category === 'all' || item.dataset.category === category;
+        item.classList.toggle('hidden', !show);
+      });
+    });
+  });
+
+  // Abstract toggles
+  document.querySelectorAll('.abstract-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('aria-controls');
+      const box = targetId ? document.getElementById(targetId) : null;
+      if (!box) return;
+      const isOpen = box.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+      btn.innerHTML = isOpen
+        ? '<i class="fa-solid fa-chevron-up"></i> Hide Summary'
+        : '<i class="fa-solid fa-align-left"></i> Summary';
+    });
+  });
+
+  // BibTeX copy
+  document.querySelectorAll('.bibtex-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const bib = btn.dataset.bibtex;
+      if (!bib) return;
+      try {
+        await navigator.clipboard.writeText(bib);
+        showToast('BibTeX citation copied to clipboard');
+      } catch {
+        const textarea = document.createElement('textarea');
+        textarea.value = bib;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        textarea.remove();
+        showToast('BibTeX citation copied to clipboard');
+      }
+    });
+  });
+
+  // Contact form async submission (Web3Forms)
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+  if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      formStatus.textContent = 'Sending message...';
+
+      try {
+        const formData = new FormData(contactForm);
+        const res = await fetch(contactForm.action, {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          contactForm.reset();
+          formStatus.textContent = 'Thank you — your message has been sent.';
+          showToast('Message delivered');
+        } else {
+          formStatus.textContent = 'Could not send via form. Please email shyamtripathi373@outlook.com directly.';
+        }
+      } catch {
+        formStatus.textContent = 'Network issue. Please email shyamtripathi373@outlook.com directly.';
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('main section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+  if (sections.length && navAnchors.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navAnchors.forEach((a) => {
+              a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  }
+})();
