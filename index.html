@@ -207,19 +207,19 @@
 
         <div class="snapshot-bar" aria-label="Verified Research Summary">
           <div class="snapshot-item">
-            <div class="snapshot-value">4</div>
+            <div class="snapshot-value">5</div>
             <div class="snapshot-label">Published Papers</div>
-            <div class="snapshot-sub">IEEE Xplore &middot; First Author on All 4</div>
+            <div class="snapshot-sub">IEEE Access Journal &amp; IEEE Xplore</div>
           </div>
           <div class="snapshot-item">
-            <div class="snapshot-value">3</div>
+            <div class="snapshot-value">2</div>
             <div class="snapshot-label">Accepted / In Press</div>
-            <div class="snapshot-sub">IEEE Access &middot; EasyChair EPiC Series</div>
+            <div class="snapshot-sub">ICCCNT 2025 &middot; EasyChair EPiC Series</div>
           </div>
           <div class="snapshot-item">
-            <div class="snapshot-value">48K</div>
-            <div class="snapshot-label">CivicComp Dataset</div>
-            <div class="snapshot-sub">English, Hindi &amp; Hinglish &middot; &kappa; = 0.78</div>
+            <div class="snapshot-value">60,708</div>
+            <div class="snapshot-label">Final CivicComp Dataset</div>
+            <div class="snapshot-sub">3 Languages &middot; 8 Primary / 24 Secondary Categories</div>
           </div>
           <div class="snapshot-item">
             <div class="snapshot-value">Top 1%</div>
@@ -327,14 +327,15 @@
         </div>
 
         <div class="research-grid">
-          <!-- HiEN-BERT -->
+          <!-- HiENBERT -->
           <article class="research-card" data-topics="multilingual trustworthy">
             <div class="card-top">
-              <span class="badge badge-accepted">IEEE Access &middot; Accepted / In Press</span>
-              <span class="card-date">Sep 2025 – Present</span>
+              <span class="badge badge-published">IEEE Access &middot; Published (Dec 10, 2026)</span>
+              <span class="card-date">Access-2026-64832</span>
             </div>
             <h3 class="research-title">
-              HiEN-BERT: Multilingual Multi-Task Transformer Framework
+              HiENBERT: A Hierarchical Multi-Task Transformer for Multilingual Civic Complaint Classification with
+              Synthetic Data Augmentation and Explainable AI
             </h3>
             <p class="research-advisor">
               Shyam Tripathi, Kothamasu Hridyaesh, K. Ashwini &middot; Advisor: Dr. K. Ashwini
@@ -347,24 +348,26 @@
               </div>
               <div class="project-spec-item">
                 <span class="spec-label">Research Gap</span>
-                <span class="spec-value">Prior civic NLP models rely on monolingual English or single-task classification, failing on code-mixed inputs and lacking severity triage or interpretability.</span>
+                <span class="spec-value">Prior civic NLP models rely on monolingual English or single-task classification, failing on code-mixed inputs and lacking hierarchical triage or interpretability.</span>
               </div>
               <div class="project-spec-item">
                 <span class="spec-label">Methodology</span>
-                <span class="spec-value">Built a balanced 15,000-sample dataset and benchmarked IndicBERT, XLM-RoBERTa, mBERT, and MuRIL under a unified multi-task transformer framework.</span>
+                <span class="spec-value">Combined 16,000 original and 15,000 synthetic complaints (31,000 gross; refined to 20,236) and expanded across 3 languages to 60,708 samples (14,165 train / 3,035 val / 3,036 test per language), benchmarking IndicBERT, XLM-RoBERTa, mBERT, and MuRIL.</span>
               </div>
               <div class="project-spec-item">
                 <span class="spec-label">Contribution</span>
-                <span class="spec-value">Unified hierarchical multi-task architecture jointly predicting category, subcategory, and severity, coupled with SHAP explainability and ablation analysis.</span>
+                <span class="spec-value">Unified hierarchical multi-task architecture jointly predicting 8 primary categories, 24 secondary categories, and 3 severity levels with synthetic augmentation and SHAP explainability.</span>
               </div>
               <div class="project-spec-item">
                 <span class="spec-label">Results</span>
-                <span class="spec-value">Achieved <strong>94.36% accuracy</strong> and <strong>94.35% F1-score</strong> with validated error analysis via confusion matrices.</span>
+                <span class="spec-value">Achieved <strong>94.36% accuracy</strong> and <strong>94.35% F1-score</strong> with ablation studies and confusion-matrix error analysis; published in IEEE Xplore.</span>
               </div>
             </div>
 
             <div class="card-footer-links">
-              <a href="#pub-hien" class="inline-link">Paper (In Press) <i class="fa-solid fa-arrow-down"></i></a>
+              <a href="https://doi.org/10.1109/ACCESS.2026.3762575" target="_blank" rel="noopener" class="inline-link">
+                Read Paper (IEEE Xplore) <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
               <a href="https://github.com/TheShyamTripathi/HI-ENBERT" target="_blank" rel="noopener" class="inline-link">
                 GitHub Repo <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
@@ -454,11 +457,11 @@
               </div>
               <div class="project-spec-item">
                 <span class="spec-label">Methodology</span>
-                <span class="spec-value">Built a domain-aware translation pipeline with human verification (BLEU = 0.72) and multi-level annotation across seven categories, severity, location entities, and code-mixing type (&kappa; = 0.78).</span>
+                <span class="spec-value">Combined 16,000 original and 15,000 synthetic complaints (31,000 gross; refined to 20,236 after category mapping &amp; sampling) with human-verified multilingual expansion (&times;3 languages: English, Hindi, Hinglish; BLEU = 0.72, &kappa; = 0.78).</span>
               </div>
               <div class="project-spec-item">
                 <span class="spec-label">Contribution</span>
-                <span class="spec-value">Publicly released a 48,000-complaint bilingual/code-mixed benchmark corpus with stratified splits and linguistic bias analysis.</span>
+                <span class="spec-value">Publicly released the final <strong>60,708-sample</strong> multilingual corpus spanning 8 primary categories, 24 secondary categories, and 3 severity levels (14,165 train / 3,035 val / 3,036 test per language).</span>
               </div>
               <div class="project-spec-item">
                 <span class="spec-label">Results</span>
@@ -534,7 +537,7 @@
             <h2 class="section-title">Publications &amp; Manuscripts</h2>
             <p class="section-desc">
               Categorized strictly by publication status—separating published IEEE Xplore papers from accepted-in-press
-              and pre-submission manuscripts. Served as first author on all papers except [A3].
+              and pre-submission manuscripts. Served as first author on all papers except [A2].
             </p>
           </div>
           <div class="pub-tabs" role="tablist" aria-label="Filter publications by status">
@@ -542,10 +545,10 @@
               All (9)
             </button>
             <button type="button" class="pub-tab" data-status="published" role="tab" aria-selected="false">
-              Published (4)
+              Published (5)
             </button>
             <button type="button" class="pub-tab" data-status="accepted" role="tab" aria-selected="false">
-              Accepted / In Press (3)
+              Accepted / In Press (2)
             </button>
             <button type="button" class="pub-tab" data-status="preparation" role="tab" aria-selected="false">
               In Preparation (2)
@@ -557,9 +560,76 @@
         <div class="pub-group" data-status="published">
           <div class="pub-group-heading">
             <h3 class="pub-group-title">Published</h3>
-            <span class="pub-group-count">4 Conference Papers (IEEE Xplore &middot; Scopus)</span>
+            <span class="pub-group-count">1 Journal Article (IEEE Access) &middot; 4 Conference Papers (IEEE Xplore &middot; Scopus)</span>
           </div>
           <div class="pub-list">
+            <article class="pub-item" id="pub-hien" data-topics="multilingual trustworthy">
+              <div class="pub-head">
+                <div class="pub-venue-group">
+                  <span class="pub-index">[J1]</span>
+                  <span class="badge badge-published">Published &middot; Dec 10, 2026</span>
+                </div>
+                <span class="mono-tag">Journal &middot; First Author</span>
+              </div>
+              <h4 class="pub-title">
+                HiENBERT: A Hierarchical Multi-Task Transformer for Multilingual Civic Complaint Classification with
+                Synthetic Data Augmentation and Explainable AI
+              </h4>
+              <p class="pub-authors">
+                Authors: <strong>Shyam Tripathi</strong>, Kothamasu Hridyaesh, K. Ashwini (Advisor)
+              </p>
+              <p class="pub-venue-line">
+                IEEE Access &middot; Dec 10, 2026 &middot; Published to IEEE Xplore &middot; Journal (Access-2026-64832)
+              </p>
+              <p class="pub-oneliner">
+                Multilingual multi-task transformer achieving 94.36% accuracy and 94.35% F1-score across 60,708 English,
+                Hindi, and Hinglish samples (8 primary, 24 secondary categories, 3 severity levels) with synthetic
+                augmentation and SHAP explainability.
+              </p>
+              <div class="pub-actions">
+                <a
+                  class="pub-btn"
+                  href="https://doi.org/10.1109/ACCESS.2026.3762575"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Read Paper (IEEE Xplore / DOI: 10.1109/ACCESS.2026.3762575)
+                </a>
+                <a
+                  class="pub-btn"
+                  href="https://github.com/TheShyamTripathi/HI-ENBERT"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <i class="fa-brands fa-github"></i> Code
+                </a>
+                <a
+                  class="pub-btn"
+                  href="https://doi.org/10.34740/kaggle/dsv/20336417"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <i class="fa-solid fa-database"></i> Dataset DOI
+                </a>
+                <button type="button" class="pub-btn abstract-toggle" aria-expanded="false" aria-controls="abs-hien">
+                  <i class="fa-solid fa-align-left"></i> Summary
+                </button>
+                <button
+                  type="button"
+                  class="pub-btn bibtex-copy"
+                  data-bibtex="@article{tripathi2026hienbert, title={HiENBERT: A Hierarchical Multi-Task Transformer for Multilingual Civic Complaint Classification with Synthetic Data Augmentation and Explainable AI}, author={Tripathi, Shyam and Hridyaesh, Kothamasu and Ashwini, K.}, journal={IEEE Access}, year={2026}, doi={10.1109/ACCESS.2026.3762575}}"
+                >
+                  <i class="fa-regular fa-copy"></i> BibTeX
+                </button>
+              </div>
+              <div class="pub-abstract" id="abs-hien">
+                Combines 16,000 original and 15,000 synthetic complaints (31,000 gross; refined to 20,236) and expands
+                across 3 languages to 60,708 samples (14,165 train / 3,035 validation / 3,036 test per language) across
+                8 primary categories, 24 secondary categories, and 3 severity levels. Benchmarks IndicBERT, XLM-RoBERTa,
+                mBERT, and MuRIL with SHAP explainability, ablation studies, and confusion-matrix error analysis.
+                Published to IEEE Xplore on Dec 10, 2026.
+              </div>
+            </article>
             <article class="pub-item" data-topics="trustworthy">
               <div class="pub-head">
                 <div class="pub-venue-group">
@@ -622,8 +692,9 @@
               </p>
               <p class="pub-venue-line">IEEE WiSPNET &middot; 2026 &middot; Published &middot; Conference (Scopus)</p>
               <p class="pub-oneliner">
-                Bilingual benchmark dataset of 48,000 annotated English, Hindi, and Hinglish civic complaints across seven
-                urban categories with human verification (BLEU = 0.72, &kappa; = 0.78).
+                Final multilingual benchmark dataset of 60,708 English, Hindi, and Hinglish civic complaints (20,236
+                refined from 16,000 original + 15,000 synthetic; 8 primary categories, 24 secondary categories, 3
+                severity levels; BLEU = 0.72, &kappa; = 0.78).
               </p>
               <div class="pub-actions">
                 <a
@@ -654,9 +725,11 @@
                 </button>
               </div>
               <div class="pub-abstract" id="abs-civic">
-                Presents a 48,000-sample Hindi–English and code-mixed Hinglish civic complaint corpus annotated for
-                category, severity, location entities, and code-mixing type. Benchmarking confirms IndicBERT achieves
-                88.5% overall F1 (83.2% Hindi, 85.8% Hinglish).
+                Final dataset comprises 60,708 multilingual samples (&times;3 languages: English, Hindi, Hinglish)
+                derived from 16,000 original + 15,000 synthetic complaints (31,000 gross, refined to 20,236 after
+                category mapping and sampling), spanning 8 primary categories, 24 secondary categories, and 3 severity
+                levels (14,165 train / 3,035 validation / 3,036 test per language). Benchmarking confirms IndicBERT
+                achieves 88.5% overall F1 (83.2% Hindi, 85.8% Hinglish).
               </div>
             </article>
 
@@ -742,60 +815,13 @@
         <div class="pub-group" data-status="accepted">
           <div class="pub-group-heading">
             <h3 class="pub-group-title">Accepted / In Press</h3>
-            <span class="pub-group-count">1 Journal Article &middot; 2 Conference Papers (Under Publication)</span>
+            <span class="pub-group-count">2 Conference Papers (Under Publication &middot; EasyChair EPiC Series)</span>
           </div>
           <div class="pub-list">
-            <article class="pub-item" id="pub-hien" data-topics="multilingual trustworthy">
-              <div class="pub-head">
-                <div class="pub-venue-group">
-                  <span class="pub-index">[A1]</span>
-                  <span class="badge badge-accepted">Accepted / In Press</span>
-                </div>
-                <span class="mono-tag">Journal &middot; First Author</span>
-              </div>
-              <h4 class="pub-title">
-                HiEN-BERT: Hierarchical Multi-Task Transformer for Multilingual Civic Complaint Classification
-              </h4>
-              <p class="pub-authors">
-                Authors: <strong>Shyam Tripathi</strong>, Kothamasu Hridyaesh, K. Ashwini (Advisor)
-              </p>
-              <p class="pub-venue-line">IEEE Access &middot; 2026 &middot; Accepted / In Press &middot; Journal</p>
-              <p class="pub-oneliner">
-                Multilingual multi-task transformer achieving 94.36% accuracy and 94.35% F1-score on a balanced
-                15K-sample English, Hindi, and Hinglish civic complaint dataset with SHAP explainability.
-              </p>
-              <div class="pub-actions">
-                <a
-                  class="pub-btn"
-                  href="https://github.com/TheShyamTripathi/HI-ENBERT"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <i class="fa-brands fa-github"></i> Code
-                </a>
-                <span class="mono-tag">DOI pending publication</span>
-                <button type="button" class="pub-btn abstract-toggle" aria-expanded="false" aria-controls="abs-hien">
-                  <i class="fa-solid fa-align-left"></i> Summary
-                </button>
-                <button
-                  type="button"
-                  class="pub-btn bibtex-copy"
-                  data-bibtex="@article{tripathi2026hienbert, title={HiEN-BERT: Hierarchical Multi-Task Transformer for Multilingual Civic Complaint Classification}, author={Tripathi, Shyam and Hridyaesh, Kothamasu and Ashwini, K.}, journal={IEEE Access}, year={2026}, note={Accepted; in press}}"
-                >
-                  <i class="fa-regular fa-copy"></i> BibTeX
-                </button>
-              </div>
-              <div class="pub-abstract" id="abs-hien">
-                Constructs a balanced 15,000-sample dataset and benchmarks IndicBERT, XLM-RoBERTa, mBERT, and MuRIL
-                under a unified evaluation framework, reinforced by SHAP explainability, ablation studies, and
-                confusion-matrix error analysis. Accepted in IEEE Access; currently in the publication process.
-              </div>
-            </article>
-
             <article class="pub-item" data-topics="trustworthy">
               <div class="pub-head">
                 <div class="pub-venue-group">
-                  <span class="pub-index">[A2]</span>
+                  <span class="pub-index">[A1]</span>
                   <span class="badge badge-accepted">Accepted / Under Publication</span>
                 </div>
                 <span class="mono-tag">Conference &middot; First Author</span>
@@ -836,7 +862,7 @@
             <article class="pub-item" data-topics="trustworthy">
               <div class="pub-head">
                 <div class="pub-venue-group">
-                  <span class="pub-index">[A3]</span>
+                  <span class="pub-index">[A2]</span>
                   <span class="badge badge-accepted">Accepted / Under Publication</span>
                 </div>
                 <span class="mono-tag">Conference</span>
@@ -1010,11 +1036,12 @@
           <article class="artifact-card">
             <div class="artifact-top">
               <h3 class="artifact-title">CivicComp</h3>
-              <span class="badge badge-published">Public Dataset &middot; 48K Samples</span>
+              <span class="badge badge-published">Public Dataset &middot; 60,708 Samples</span>
             </div>
             <p class="artifact-desc">
-              Publicly archived Hindi–English and Hinglish civic complaint corpus annotated for urban categories,
-              severity, location entities, and code-mixing patterns (&kappa; = 0.78).
+              Final multilingual corpus spanning English, Hindi, and Hinglish (20,236 refined entries &times; 3
+              languages; 8 primary &amp; 24 secondary categories, 3 severity levels; 14,165 / 3,035 / 3,036 splits per
+              language; &kappa; = 0.78).
             </p>
             <div class="artifact-links">
               <a class="pub-btn" href="https://doi.org/10.34740/kaggle/dsv/20336417" target="_blank" rel="noopener">
@@ -1028,14 +1055,22 @@
 
           <article class="artifact-card">
             <div class="artifact-top">
-              <h3 class="artifact-title">HiEN-BERT</h3>
-              <span class="badge badge-accepted">Model &amp; Multi-Task Code</span>
+              <h3 class="artifact-title">HiENBERT</h3>
+              <span class="badge badge-published">IEEE Access &middot; Published</span>
             </div>
             <p class="artifact-desc">
               Hierarchical multi-task transformer implementation comparing IndicBERT, XLM-RoBERTa, mBERT, and MuRIL
-              with SHAP explainability and ablation studies.
+              with synthetic data augmentation, SHAP explainability, and ablation studies.
             </p>
             <div class="artifact-links">
+              <a
+                class="pub-btn"
+                href="https://doi.org/10.1109/ACCESS.2026.3762575"
+                target="_blank"
+                rel="noopener"
+              >
+                <i class="fa-solid fa-book"></i> Read Paper (IEEE Xplore)
+              </a>
               <a
                 class="pub-btn"
                 href="https://github.com/TheShyamTripathi/HI-ENBERT"
@@ -1043,9 +1078,6 @@
                 rel="noopener"
               >
                 <i class="fa-brands fa-github"></i> GitHub Repository
-              </a>
-              <a class="pub-btn" href="#pub-hien">
-                <i class="fa-solid fa-book"></i> IEEE Access (In Press)
               </a>
             </div>
           </article>
